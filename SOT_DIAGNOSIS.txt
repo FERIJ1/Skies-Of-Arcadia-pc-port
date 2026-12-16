@@ -1,0 +1,50 @@
+=== SOT ERROR DIAGNOSIS - Skies of Arcadia Port ===
+Date: 2026-12-13
+
+FINDINGS SO FAR:
+
+1. RUS english.sot (120036 bytes, 104 entries):
+   - offset 0: count=104 (0x68)
+   - offset 4: filesize=120036 (0x1D4E4)  
+   - offset 8: sotBtlContinue entry (only 8 zero bytes before name at offset 16)
+   - offset 48: EnspatkDataTable entry (proper 16-byte header: offset=5008, size=49)
+   - offset 96: sotBtlPCAction entry (proper header: offset=5057, size=3151)
+   - offset 144: sotBtlResult entry (proper header: offset=8208, size=112)
+   - offset 192: sotPauseMenu entry (proper header: offset=8320, size=10)
+   - offset 240: guildShopMsgTbl entry (proper header, WORKS in game)
+
+2. EU disc english.sot location:
+   - Track 3 of Disc 1, sotBtlContinue at disc offset 0x4642E680
+   - Entries at 48-byte intervals: sotBtlContinue, EnspatkDataTable, sotBtlPCAction, sotBtlResult, sotPauseMenu, guildShopMsgTbl
+   - EU first entry header at 0x4642E670: [62 00 00 00 56 bc 01 00 00 00 00 00 00 00 00 00]
+     (data_offset=98, then 0x1BC56=113750, then zeros)
+
+3. KEY DIFFERENCE:
+   - RUS file: first entry (sotBtlContinue) has ONLY 8 zero bytes as header
+   - EU file: first entry has 8 bytes [62 00 00 00 56 bc 01 00] (data_offset=98, size?=113750)
+   - The RUS translation tool appears to have STRIPPED the first entry's header
+     and replaced it with the file header (count+filesize)
+
+4. DATA INTEGRITY:
+   - All 5 special keys have valid data offsets pointing within the file
+   - Data is in high-byte encoding (same as working entries)
+   - The data EXISTS and is structurally valid
+
+5. LIKELY ROOT CAUSE:
+   The game's SOT loader may use a different lookup path for battle/item UI strings
+   than for menu strings. The 5 special keys might be looked up via a HASH or 
+   HARDCODED OFFSET that doesn't match the RUS file's layout.
+   
+   Alternative: the first entry's missing header causes the loader to misparse
+   the directory, shifting all subsequent entries and causing lookup failures
+   for keys 2-5 (EnspatkDataTable, sotBtlPCAction, sotBtlResult, sotPauseMenu).
+
+NEXT STEPS:
+- Extract complete EU english.sot from disc image
+- Compare directory structure byte-by-byte with RUS file
+- Rebuild RUS english.sot with correct EU directory structure + Russian text data
+- OR: patch the game's SOT loader to handle the RUS file's structure
+
+EU DISC IMAGE: tmp_eu/Skies of Arcadia (Europe) (En,Fr,De,Es) (Disc 1) (Track 3).bin
+  - sotBtlContinue at offset 0x4642E680
+  - guildShopMsgTbl at offset 0x4642E770

@@ -1,0 +1,115 @@
+# ============================================================
+# .gitignore — Skies of Arcadia native port project
+# Версионируем ТОЛЬКО исходники, скрипты, патчи и документацию.
+# Всё тяжёлое/сгенерированное/бинарное — исключаем.
+# ============================================================
+
+# --- SDK / тулчейны (гигантские, ставятся отдельно) ---
+tools/
+
+# --- Биткод-кэш LLVM (899 МБ артефактов сборки) ---
+/DolRecomp/
+
+# --- Диагностический дамп списка файлов игры ---
+game_files.txt
+
+# --- Образы дисков и бинарные дампы консоли ---
+*.iso
+*.dol
+*.pdb
+*.gcz
+*.ciso
+*.wbfs
+*.7z
+*.zip
+*.rar
+*.dds
+*.pak
+
+# --- Артефакты сборки и сгенерированный код ---
+recomp/build/
+recomp/release/
+codegen-eu/
+out_gen/
+build/
+*.obj
+*.o
+*.a
+*.lib
+*.exp
+*.dll
+*.exe
+*.so
+*.dylib
+.cache/
+__pycache__/
+*.pyc
+
+# --- Распакованные данные игры и ассеты ---
+extracted/
+tmp_eu/
+hd_pack/
+Skies Of Arcadia PC/
+Skies of arcadia v0.0.2/
+для порта/
+*.bak[0-9]*
+
+# --- Logs и диагностические дампы (мусор от отладки) ---
+*.log
+_*.txt
+diag*.txt
+dump*.txt
+strings*.txt
+exe_strings.txt
+filelist.txt
+*_state*.txt
+state*.txt
+status.txt
+tail.txt
+sot_scan*.txt
+sot_refs.txt
+sot_cmp.txt
+sot_eu_cmp.txt
+*_sot*.txt
+fatal_*.txt
+wer.txt
+pids.txt
+*_dbg*.txt
+*_view*.txt
+_fmt*.txt
+*_srch.txt
+*_dump.txt
+*_cls.txt
+alive.txt
+cfg.txt
+cfg_check.txt
+exc.txt
+dlls.txt
+cachecheck.txt
+envcheck.txt
+syscheck1.txt
+inc_build.log
+incremental_build.log
+build_log.txt
+eu_pipeline.log
+dolrecomp_build.log
+module_build.log
+
+# --- Скриншоты/картинки отладки ---
+*.png
+*.bmp
+*.jpg
+
+# --- Служебные папки окружения ---
+appdata/
+Microsoft/
+.unsloth-packages/
+
+# --- Кэш/временные файлы ---
+*.tmp
+*.bak
+*.old
+~$*
+*.db.bak
+Thumbs.db
+desktop.ini

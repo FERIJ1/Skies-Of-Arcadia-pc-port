@@ -1,0 +1,9 @@
+
+HotFixId  InstalledOn        Description    
+--------  -----------        -----------    
+KB5143579 15.12.2026 0:00:00 Security Update
+KB5121794 15.12.2026 0:00:00 Update         
+KB5137299 15.12.2026 0:00:00 Update         
+
+
+
