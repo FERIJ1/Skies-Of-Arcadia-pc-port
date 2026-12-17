@@ -113,3 +113,12 @@ Microsoft/
 *.db.bak
 Thumbs.db
 desktop.ini
+
+--- Релиз/бэкап (не версионируем) ---
+Skies Of Arcadia Release/
+
+log1.txt
+logs2.txt
+aurora_env.txt
+Recomp_tree.txt
+SoAModTools_SPICE_tree.txt
