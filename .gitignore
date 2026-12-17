@@ -99,6 +99,8 @@ module_build.log
 *.png
 *.bmp
 *.jpg
+# но скриншоты для README храните в docs/ — они нужны репозиторию
+!docs/*.png
 
 # --- Служебные папки окружения ---
 appdata/

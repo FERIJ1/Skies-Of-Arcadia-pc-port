@@ -5,8 +5,9 @@
 > поверх — собственный exe-загрузчик с рендером D3D11 и поддержкой HD-текстур.
 > **С русской локализацией** (полный перевод текста меню, боя, диалогов).
 
-![Скриншот](docs/screenshot.png)
-*Меню настроек на русском, 119.8 FPS (сборка v0.0.2)*
+![Титульный экран](docs/screenshot-title.png)
+![Настройки графики](docs/screenshot-settings.png)
+*Титульный экран и настройки графики на русском (сборка v0.0.2, D3D11, 60 FPS)*
 
 ## Статус
 
@@ -65,7 +66,7 @@ standalone_build.bat    :: 3. собрать exe-загрузчик skies-standa
 | `skies-widescreen-eu.dolpatch` | патч широких экранов |
 | `*.sot` | языковые таблицы (RU/EU/промежуточные) |
 | `Aklz.cpp/.h`, `DiscUtils.cpp/.h`, `FileSystemGCWii.cpp`, `VolumeDisc.cpp`, `VolumeGC.cpp`, `menu_backup_before_closefix.cpp` | отдельные исходники/заготовки |
-| `docs/screenshot.png` | скриншоты |
+| `docs/` | скриншоты: титульный экран и настройки графики |
 | `BUILDING.md`, `PLAN.md`, `STATE.md`, `REPORT.md`, `Recomp_README.md`, `SPICE_README.md`, `HANDOFF-romhacks.md`, `forks.json`, `hotfixes.txt` | документация проекта |
 
 ## Чего НЕТ в репозитории (и не будет)
